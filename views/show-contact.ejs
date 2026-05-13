@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact Details</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', sans-serif; background: #f0f2f5; min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+    .card {
+      background: white; border-radius: 16px; padding: 40px;
+      width: 100%; max-width: 460px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.12); text-align: center;
+    }
+    .avatar {
+      width: 80px; height: 80px; border-radius: 50%;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white; font-size: 2rem; font-weight: bold;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 16px;
+    }
+    h2 { color: #333; font-size: 1.5rem; margin-bottom: 6px; }
+    .badge { display: inline-block; background: #f0e6ff; color: #764ba2; border-radius: 20px; padding: 3px 14px; font-size: 0.8rem; margin-bottom: 24px; }
+    .info-row {
+      display: flex; align-items: center; gap: 12px;
+      padding: 12px 16px; background: #fafafa; border-radius: 10px;
+      margin-bottom: 10px; text-align: left;
+    }
+    .info-row .icon { font-size: 1.2rem; }
+    .info-row .label { font-size: 0.75rem; color: #999; }
+    .info-row .value { font-size: 0.95rem; color: #333; font-weight: 500; }
+    .actions { display: flex; gap: 10px; margin-top: 24px; }
+    .btn {
+      flex: 1; padding: 11px; border-radius: 8px; text-decoration: none;
+      font-weight: 600; font-size: 0.9rem; text-align: center; transition: opacity 0.2s;
+    }
+    .btn-warning { background: #f6a623; color: white; }
+    .btn-danger  { background: #ff4d4d; color: white; }
+    .btn-back    { background: #667eea; color: white; }
+    .btn:hover   { opacity: 0.85; }
+  </style>
+</head>
+<body>
+  <div class="card">
+
+    <!-- ✅ FIX 1: contact.name → contact.first_name -->
+    <div class="avatar"><%= contact.first_name.charAt(0).toUpperCase() %></div>
+    <h2><%= contact.first_name %> <%= contact.last_name %></h2>
+    <span class="badge">Contact Details</span>
+
+    <div class="info-row">
+      <span class="icon">📧</span>
+      <div>
+        <div class="label">Email</div>
+        <div class="value"><%= contact.email %></div>
+      </div>
+    </div>
+
+    <div class="info-row">
+      <span class="icon">📞</span>
+      <div>
+        <div class="label">Phone</div>
+        <div class="value"><%= contact.phone %></div>
+      </div>
+    </div>
+
+    <% if (contact.address) { %>
+    <div class="info-row">
+      <span class="icon">📍</span>
+      <div>
+        <div class="label">Address</div>
+        <div class="value"><%= contact.address %></div>
+      </div>
+    </div>
+    <% } %>
+
+    <div class="actions">
+      <a href="/" class="btn btn-back">← Back</a>
+      <!-- ✅ FIX 2: broken href quotes fixed -->
+      <a href="/update-contect/<%= contact._id %>" class="btn btn-warning">✏️ Edit</a>
+      <a href="/delete-contect/<%= contact._id %>" class="btn btn-danger"
+         onclick="return confirm('Delete this contact?')">🗑 Delete</a>
+    </div>
+  </div>
+</body>
+</html>
